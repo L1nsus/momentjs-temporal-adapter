@@ -146,3 +146,88 @@ describe("moment#toZonedDateTime", function () {
     });
   });
 });
+
+describe("moment#toPlainDateTime", function () {
+  it("from valid moment", () => {
+    const date = "2021-06-17T11:52:33";
+
+    const momentInstance = moment(date);
+    const plainDateTime = Temporal.PlainDateTime.from(date);
+
+    assert.ok(momentInstance.toPlainDateTime().equals(plainDateTime));
+  });
+
+  it("throws on invalid moment", () => {
+    assert.throws(() => {
+      moment.invalid().toPlainDateTime();
+    });
+  });
+});
+
+describe("moment#toPlainDate", function () {
+  it("from valid moment", () => {
+    const date = "2021-06-17";
+
+    const momentInstance = moment(date);
+    const plainDate = Temporal.PlainDate.from(date);
+
+    assert.ok(momentInstance.toPlainDate().equals(plainDate));
+  });
+
+  it("throws on invalid moment", () => {
+    assert.throws(() => {
+      moment.invalid().toPlainDate();
+    });
+  });
+});
+
+describe("moment#toPlainTime", function () {
+  it("from valid moment", () => {
+    const time = { hour: 17, minute: 58, second: 26, millisecond: 642 };
+
+    const momentInstance = moment(time);
+    const plainTime = Temporal.PlainTime.from(time);
+
+    assert.ok(momentInstance.toPlainTime().equals(plainTime));
+  });
+
+  it("throws on invalid moment", () => {
+    assert.throws(() => {
+      moment.invalid().toPlainTime();
+    });
+  });
+});
+
+describe("moment#toPlainYearMonth", function () {
+  it("from valid moment", () => {
+    const yearMonth = "1984-04-01";
+
+    const momentInstance = moment(yearMonth);
+    const plainYearMonth = Temporal.PlainYearMonth.from(yearMonth);
+
+    assert.ok(momentInstance.toPlainYearMonth().equals(plainYearMonth));
+  });
+
+  it("throws on invalid moment", () => {
+    assert.throws(() => {
+      moment.invalid().toPlainYearMonth();
+    });
+  });
+});
+
+describe("moment#toPlainMonthDay", function () {
+  it("from valid moment", () => {
+    const monthDay = "1984-04-01";
+
+    const momentInstance = moment(monthDay);
+    const plainMonthDay = Temporal.PlainMonthDay.from(monthDay);
+
+    assert.ok(momentInstance.toPlainMonthDay().equals(plainMonthDay));
+  });
+
+  it("throws on invalid moment", () => {
+    assert.throws(() => {
+      moment.invalid().toPlainMonthDay();
+    });
+  });
+});

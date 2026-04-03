@@ -18,5 +18,10 @@ declare module "moment" {
   interface Moment {
     toInstant(): Temporal.Instant;
     toZonedDateTime(timezone: Temporal.TimeZoneLike): Temporal.ZonedDateTime;
+    toPlainDateTime(): Temporal.PlainDateTime;
+    toPlainDate(): Temporal.PlainDate;
+    toPlainTime(): Temporal.PlainTime;
+    toPlainYearMonth(): Temporal.PlainYearMonth;
+    toPlainMonthDay(): Temporal.PlainMonthDay;
   }
 }
